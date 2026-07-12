@@ -9,7 +9,9 @@ module.exports = (config) => ({
   // Leading dot → appended to the main app bundle id, so it follows the
   // dev/prod variant automatically (…UniClipboard.Keyboard / …UniClipboard.dev.Keyboard).
   bundleIdentifier: '.Keyboard',
-  deploymentTarget: '17.0',
+  // Keep the extension aligned with the main app's iOS-native modules.
+  // iOS 17-only SwiftUI modifiers in the keyboard have compatible fallbacks.
+  deploymentTarget: '16.4',
   exportJs: false,
   entitlements: {
     'com.apple.security.application-groups':

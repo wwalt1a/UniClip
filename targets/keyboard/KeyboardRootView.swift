@@ -306,14 +306,12 @@ struct KeyboardRootView: View {
                         CardView(model: model, card: card)
                     }
                 }
-                .scrollTargetLayout()
+                // `contentMargins`, `scrollTargetLayout` and view-aligned
+                // scrolling require iOS 17. Padding preserves the same first
+                // and last card inset while keeping the keyboard on iOS 16.4.
+                .padding(.horizontal, KeyboardLayout.hMargin)
                 .padding(.vertical, KeyboardLayout.cardRowVPad)
             }
-            // contentMargins (not padding inside the stack) keeps the resting
-            // first card on the shared hMargin grid while still letting cards
-            // bleed to the screen edge mid-scroll.
-            .contentMargins(.horizontal, KeyboardLayout.hMargin, for: .scrollContent)
-            .scrollTargetBehavior(.viewAligned)
             .keyboardScrollEdgeEffectHidden()
             .frame(maxHeight: .infinity)
         } else if model.isSyncing {
@@ -837,7 +835,6 @@ private struct CardThumbnail: View {
                     Image(systemName: didLoad ? "photo" : "photo.badge.arrow.down")
                         .font(.title2)
                         .foregroundStyle(.secondary)
-                        .symbolEffect(.pulse, isActive: !didLoad)
                 }
             }
             .clipShape(shape)
