@@ -67,7 +67,7 @@ private let keyboardSurfaceColor = Color(uiColor: UIColor { trait in
 /// newly-copied device content (uplink). The 🌐 strip returns to a typing
 /// keyboard.
 struct KeyboardRootView: View {
-    let model: KeyboardModel
+    @ObservedObject var model: KeyboardModel
 
     /// Search mode swaps the server-name bar for a type-scope filter strip
     /// (a custom keyboard has no QWERTY, so 🔍 filters rather than queries).
@@ -611,7 +611,7 @@ struct KeyboardRootView: View {
 /// press; the repeat loop is a cancellable `Task` torn down on release /
 /// disappear, with an iteration cap as a runaway backstop.
 private struct BackspaceKey: View {
-    let model: KeyboardModel
+    @ObservedObject var model: KeyboardModel
 
     @State private var pressing = false
     @State private var repeatTask: Task<Void, Never>?
@@ -665,7 +665,7 @@ private struct BackspaceKey: View {
 // MARK: - Card
 
 private struct CardView: View {
-    let model: KeyboardModel
+    @ObservedObject var model: KeyboardModel
     let card: KeyboardModel.Card
 
     private var isActing: Bool { model.actingCardID == card.id }
@@ -802,7 +802,7 @@ private struct CardView: View {
 /// id so reused slots reload; failures / oversize originals leave the
 /// placeholder in place.
 private struct CardThumbnail: View {
-    let model: KeyboardModel
+    @ObservedObject var model: KeyboardModel
     let card: KeyboardModel.Card
 
     @State private var image: UIImage?
